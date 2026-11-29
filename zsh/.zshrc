@@ -129,6 +129,9 @@ export JAVA_HOME="$(/usr/libexec/java_home)"
 # Go
 export PATH="$PATH:$HOME/go/bin"
 
+# claude: work (Cleartelligence) account in its own profile; plain `claude` stays personal
+alias claude-ct='CLAUDE_CONFIG_DIR="$HOME/.claude-ct" claude'
+
 # git
 alias gitpullall='find . -type d -depth 1 -exec git --git-dir={}/.git --work-tree=$PWD/{} pull \;'
 
