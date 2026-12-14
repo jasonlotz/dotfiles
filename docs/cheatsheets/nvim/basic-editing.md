@@ -55,6 +55,8 @@
 - `:earlier {when}`: Go to earlier state (when can be in number of changes (default), seconds (s), minutes (m), hours (h), days (d))
 - `:later {when}`: Go to later state (when can be in number of changes (default), seconds (s), minutes (m), hours (h), days (d))
 
+Note: undo puts the cursor back where it was before the change, instead of jumping to the start of the changed text.
+
 ## Change case
 
 - `guu`: Lowercase line

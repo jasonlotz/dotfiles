@@ -10,14 +10,19 @@ keymap.set("i", "jk", "<esc>", { desc = "Exit insert mode with jk" })
 vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 
--- clear search highlights
-keymap.set("n", "<leader>uh", ":nohl<cr>", { desc = "Clear search highlights" })
+-- <Esc> in normal mode clears multicursors and search highlights
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+keymap.set("n", "<Esc>", function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  return "<Cmd>nohlsearch<CR><Esc>"
+end, { expr = true, desc = "Clear multicursors and search highlights" })
 
 -- delete single character without copying into register
 keymap.set("n", "x", '"_x')
 
 -- quick save
-keymap.set("n", "<leader>w", ":w<cr>", { desc = "Save all" })
+keymap.set("n", "<leader>w", ":w<cr>", { desc = "Save current file" })
+keymap.set("n", "<leader>W", ":wa<cr>", { desc = "Save all files" })
 
 -- increment/decrement numbers
 keymap.set("n", "<leader>+", "<c-a>", { desc = "Increment number" }) -- increment
@@ -51,14 +56,15 @@ keymap.set("n", "N", "Nzzzv", { desc = "Move cursor to previous search result" }
 -- magic replace term under cursor
 keymap.set(
   "n",
-  "<leader>rw",
+  "<leader>rc",
   [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
   { desc = "Replace word under cursor" }
 )
 
 -- source/evaluate code
 keymap.set("n", "<leader>lf", "<cmd>source %<cr>", { desc = "Source current file" })
-keymap.set("n", "<leader>ll", ":.lua<cr>", { desc = "Execute current LUA line" })
+keymap.set("n", "<leader>lx", ":.lua<cr>", { desc = "Execute current LUA line" })
+keymap.set("v", "<leader>lx", ":lua<cr>", { desc = "Execute highlighted LUA code" })
 keymap.set("v", "<leader>ll", ":lua<cr>", { desc = "Execute highlighted LUA code" })
 
 -- tmux sessionizer

@@ -35,7 +35,7 @@
 - `<leader>s/`: Search History
 - `<leader>sa`: Autocmds
 - `<leader>sb`: Buffer Lines
-- `<leader>sc` or `<leader>:`: Command History
+- `<leader>sc`: Command History
 - `<leader>sC`: Commands
 - `<leader>sd`: Diagnostics
 - `<leader>sD`: Buffer Diagnostics
@@ -57,9 +57,9 @@
 
 - `gd`: Goto Definition
 - `gD`: Goto Declaration
-- `gr`: References
-- `gI`: Goto Implementation
-- `gy`: Goto Type Definition
+- `grr`: References
+- `gri`: Goto Implementation
+- `grt`: Goto Type Definition
 - `<leader>ss`: LSP Symbols
 - `<leader>sS`: LSP Workspace Symbols
 

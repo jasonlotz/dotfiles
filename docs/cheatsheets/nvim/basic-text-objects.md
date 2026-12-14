@@ -33,3 +33,16 @@
 
 - `{operator}t`: Select tag inner content
 - `{operator}at`: Select tag outer content
+
+- `{operator}il`: Select current line without leading/trailing white space
+- `{operator}al`: Select all lines in the buffer
+
+- `{operator}gc`: Select the block of commented lines around the cursor (e.g. `dgc`, `ygc`)
+
+Examples:
+
+- `yal`: Yank the whole buffer
+- `cil`: Change the line's text but keep its indentation
+- `gcal`: Comment out the whole file
+
+See also: `an`/`in` treesitter node selection in `plugins/nvim-treesitter.md`.

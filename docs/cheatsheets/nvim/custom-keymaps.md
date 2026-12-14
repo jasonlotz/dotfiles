@@ -3,12 +3,14 @@
 ## General
 
 - `jk`: Exit insert mode
-- `<leader>uh`: Clear search highlights
+- `<Esc>` (normal mode): Clear search highlights and multicursors
+- `x`: Delete character without copying into a register
+- `j`, `k`: Move by visual line when wrapped (unless given a count)
 
 ## Quick save
 
-- `<leader>w`: Quick save
-- `<leader>ww`: Quick save all
+- `<leader>w`: Save current file
+- `<leader>W`: Save all modified files
 
 ## Increment/decrement numbers
 
@@ -21,6 +23,7 @@
 - `<leader>sh`: Split window horizontally
 - `<leader>se`: Make splits equal size
 - `<leader>sx`: Close current split
+- `<leader>q`: Close current window
 
 ## Tab management
 
@@ -33,9 +36,24 @@
 
 ## Move lines (in visual mode)
 
-- `<leader>j`: Move line(s) up
-- `<leader>k`: Move line(s) down
+- `J`: Move selected line(s) down
+- `K`: Move selected line(s) up
+
+## Keep cursor centered
+
+- `<C-d>`, `<C-u>`: Half-page down/up, then center
+- `n`, `N`: Next/previous search result, then center
 
 ## Search/replace
 
-- `<leader>rw`: Replace word under cursor with entered word
+- `<leader>rc`: Replace word under cursor with entered word (all occurrences in the file)
+
+## Lua
+
+- `<leader>lf`: Source current file
+- `<leader>lx`: Execute current Lua line (visual: execute selected Lua code)
+- `<leader>ll` (visual): Execute selected Lua code (in normal mode `<leader>ll` opens Lazy)
+
+## Tmux
+
+- `<C-f>`: Open tmux sessionizer in a new tmux window

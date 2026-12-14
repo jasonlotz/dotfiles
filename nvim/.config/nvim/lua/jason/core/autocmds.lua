@@ -1,10 +1,9 @@
--- highlight yanked text
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("highlight_yank", {}),
-  desc = "Highlight selection on yank",
-  pattern = "*",
+-- highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = vim.api.nvim_create_augroup("highlight_yank_put", {}),
+  desc = "Highlight text on yank and paste",
   callback = function()
-    vim.highlight.on_yank({ higroup = "IncSearch", timeout = 500 })
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 500 })
   end,
 })
 

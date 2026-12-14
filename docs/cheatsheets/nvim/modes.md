@@ -9,4 +9,4 @@
 - Terminal mode (t)
 - Visual Line mode (x)
 - Visual Block mode (b)
-- Ex mode (!)
+- Ex mode: enter with `1q:` or `:exmode` (an editable "cmdline REPL" window; `gQ` restores multicursors)

@@ -2,7 +2,7 @@
 
 ## Format
 
-- `<leader>cF`: Format the current buffer
+- `<leader>cF`: Format the current buffer (visual mode: format the selection)
 
 ## Links
 

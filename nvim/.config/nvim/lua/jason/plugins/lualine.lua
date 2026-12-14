@@ -74,7 +74,19 @@ return {
       },
     })
 
-    vim.cmd([[ autocmd RecordingEnter * set cmdheight=1 ]])
-    vim.cmd([[ autocmd RecordingLeave * set cmdheight=0 ]])
+    -- show the cmdline while recording a macro so "recording @q" is visible
+    local recording_group = vim.api.nvim_create_augroup("lualine_recording_cmdheight", {})
+    vim.api.nvim_create_autocmd("RecordingEnter", {
+      group = recording_group,
+      callback = function()
+        vim.o.cmdheight = 1
+      end,
+    })
+    vim.api.nvim_create_autocmd("RecordingLeave", {
+      group = recording_group,
+      callback = function()
+        vim.o.cmdheight = 0
+      end,
+    })
   end,
 }

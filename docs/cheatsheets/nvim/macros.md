@@ -13,3 +13,5 @@
 - Macros can include any sequence of commands, including movements, edits, and even other macros.
 - Use macros to automate repetitive tasks and improve efficiency.
 - Register commands can be used to update macros which are stored in the registers.
+- `Q` does not replay the last recorded macro (it toggles a multicursor). Use `@@` instead.
+- During a multicursor session, `@{a-z}` replays the macro at every cursor. See `multicursor.md`.

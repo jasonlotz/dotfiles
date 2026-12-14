@@ -20,6 +20,10 @@ opt.smartcase = true -- if you include mixed case in your search, assumes you wa
 -- cursor line
 opt.cursorline = true -- highlight the current cursor line
 opt.scrolloff = 10 -- keep 10 lines above and below cursor
+opt.scrolloffpad = 1 -- keep cursor centered by scrolloff even at the end of the file
+
+-- messages
+opt.shortmess:append("u") -- silence undo/redo messages ("1 change; before #12")
 
 -- appearance
 

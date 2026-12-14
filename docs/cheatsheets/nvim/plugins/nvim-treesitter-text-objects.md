@@ -30,8 +30,10 @@
 
 ### Select loop
 
-- `{operator}al`: Select outer part of a loop
-- `{operator}il`: Select inner part of a loop
+- `{operator}ao`: Select outer part of a loop
+- `{operator}io`: Select inner part of a loop
+
+Note: loops use `o` (l**o**op) so the built-in `al` (all lines) / `il` (inner line) stay available.
 
 ### Select function call
 
@@ -85,10 +87,12 @@
 
 ### Class
 
-- `]c`: Next class start
-- `]C`: Next class end
-- `[c`: Prev class start
-- `[C`: Prev class end
+- `]c`: Next class start (in a diff window: next hunk)
+- `]C`: Next class end (while multicursor is active: next cursor)
+- `[c`: Prev class start (in a diff window: prev hunk)
+- `[C`: Prev class end (while multicursor is active: prev cursor)
+
+Note: `]c`/`[c` and `]C`/`[C` fall back to their built-in meaning in those two cases, so diff navigation and multicursor jumping still work.
 
 ### Conditional
 
@@ -99,10 +103,12 @@
 
 ### Loop
 
-- `]l`: Next loop start
-- `]L`: Next loop end
-- `[l`: Prev loop start
-- `[L`: Prev loop end
+- `]o`: Next loop start
+- `]O`: Next loop end
+- `[o`: Prev loop start
+- `[O`: Prev loop end
+
+Note: loops use `o` so the built-in `]l`/`[l`/`]L`/`[L` (location list) stay available.
 
 ## Repeats
 
